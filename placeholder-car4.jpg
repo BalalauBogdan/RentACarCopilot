@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <!-- Background -->
+  <rect width="800" height="600" fill="#fef3c7"/>
+  
+  <!-- Compact Car Body - Ford Focus -->
+  <g transform="translate(160, 255)">
+    <!-- Main body -->
+    <ellipse cx="240" cy="75" rx="210" ry="45" fill="#f59e0b"/>
+    <rect x="60" y="50" width="370" height="75" rx="10" fill="#f59e0b"/>
+    
+    <!-- Windows -->
+    <path d="M 150 50 L 175 22 L 260 22 L 280 50 Z" fill="#fbbf24"/>
+    <path d="M 295 50 L 315 22 L 380 22 L 395 50 Z" fill="#fbbf24"/>
+    
+    <!-- Roof -->
+    <rect x="145" y="22" width="260" height="28" rx="14" fill="#d97706"/>
+    
+    <!-- Wheels -->
+    <circle cx="145" cy="125" r="32" fill="#1f2937"/>
+    <circle cx="145" cy="125" r="18" fill="#6b7280"/>
+    <circle cx="375" cy="125" r="32" fill="#1f2937"/>
+    <circle cx="375" cy="125" r="18" fill="#6b7280"/>
+    
+    <!-- Details -->
+    <rect x="45" y="62" width="23" height="14" rx="3" fill="#fef08a"/>
+    <rect x="440" y="62" width="23" height="14" rx="3" fill="#ef4444"/>
+    
+    <!-- Side mirror -->
+    <rect x="135" y="48" width="8" height="15" rx="2" fill="#b45309"/>
+  </g>
+  
+  <!-- Label -->
+  <text x="400" y="480" font-family="Arial, sans-serif" font-size="32" fill="#92400e" text-anchor="middle" font-weight="bold">Economy - Ford Focus</text>
+</svg>

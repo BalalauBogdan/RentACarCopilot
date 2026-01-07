@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Rent a car for your next adventure - affordable rates and quality vehicles"
+    />
+    <title>Rent-A-Car - Home</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        padding-top: 70px;
+      }
+
+      /* Navigation Bar */
+      .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        background: white;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
+      }
+
+      .navbar-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 70px;
+      }
+
+      .navbar-logo {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #1e3c72;
+        text-decoration: none;
+        letter-spacing: -0.5px;
+      }
+
+      .navbar-logo:hover {
+        color: #2a5298;
+      }
+
+      .navbar-menu {
+        display: flex;
+        list-style: none;
+        gap: 35px;
+        align-items: center;
+      }
+
+      .navbar-menu li {
+        margin: 0;
+      }
+
+      .navbar-menu a {
+        text-decoration: none;
+        color: #333;
+        font-size: 1rem;
+        font-weight: 500;
+        transition: color 0.3s ease;
+        padding: 8px 0;
+        position: relative;
+      }
+
+      .navbar-menu a::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: #2a5298;
+        transition: width 0.3s ease;
+      }
+
+      .navbar-menu a:hover {
+        color: #1e3c72;
+      }
+
+      .navbar-menu a:hover::after {
+        width: 100%;
+      }
+
+      .navbar-menu a.active {
+        color: #1e3c72;
+        font-weight: 600;
+      }
+
+      .navbar-toggle {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+        gap: 5px;
+      }
+
+      .navbar-toggle span {
+        width: 25px;
+        height: 3px;
+        background: #1e3c72;
+        border-radius: 2px;
+        transition: all 0.3s ease;
+      }
+
+      /* Mobile Menu */
+      @media (max-width: 768px) {
+        body {
+          padding-top: 60px;
+        }
+
+        .navbar-container {
+          height: 60px;
+        }
+
+        .navbar-logo {
+          font-size: 1.5rem;
+        }
+
+        .navbar-toggle {
+          display: flex;
+        }
+
+        .navbar-menu {
+          position: fixed;
+          top: 60px;
+          left: -100%;
+          width: 100%;
+          height: calc(100vh - 60px);
+          background: white;
+          flex-direction: column;
+          justify-content: flex-start;
+          padding: 40px 0;
+          gap: 0;
+          transition: left 0.3s ease;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-menu.active {
+          left: 0;
+        }
+
+        .navbar-menu li {
+          width: 100%;
+          text-align: center;
+          border-bottom: 1px solid #f0f0f0;
+        }
+
+        .navbar-menu a {
+          display: block;
+          padding: 20px;
+          font-size: 1.1rem;
+        }
+
+        .navbar-menu a::after {
+          display: none;
+        }
+
+        .navbar-toggle.active span:nth-child(1) {
+          transform: rotate(45deg) translate(8px, 8px);
+        }
+
+        .navbar-toggle.active span:nth-child(2) {
+          opacity: 0;
+        }
+
+        .navbar-toggle.active span:nth-child(3) {
+          transform: rotate(-45deg) translate(7px, -7px);
+        }
+      }
+
+      .hero {
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        color: white;
+        text-align: center;
+        padding: 100px 20px;
+        min-height: 500px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .hero h1 {
+        font-size: 3.5rem;
+        font-weight: bold;
+        margin-bottom: 20px;
+      }
+
+      .hero p {
+        font-size: 1.5rem;
+        margin-bottom: 30px;
+        opacity: 0.95;
+      }
+
+      .hero-cta {
+        display: flex;
+        gap: 15px;
+      }
+
+      .hero-cta button {
+        padding: 15px 35px;
+        font-size: 1.1rem;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .hero-cta button:first-child {
+        background-color: white;
+        color: #1e3c72;
+      }
+
+      .hero-cta button:first-child:hover {
+        background-color: #f0f0f0;
+        transform: translateY(-2px);
+      }
+
+      .hero-cta button:last-child {
+        background-color: transparent;
+        color: white;
+        border: 2px solid white;
+      }
+
+      .hero-cta button:last-child:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+        transform: translateY(-2px);
+      }
+
+      .featured-vehicles {
+        padding: 80px 20px;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .featured-vehicles h2 {
+        text-align: center;
+        font-size: 2.5rem;
+        margin-bottom: 50px;
+        color: #333;
+      }
+
+      .vehicles-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+      }
+
+      .vehicle-card {
+        background-color: #fff;
+        border: 1px solid #e0e0e0;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .vehicle-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+      }
+
+      .vehicle-card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        background-color: #f5f5f5;
+      }
+
+      .vehicle-card h3 {
+        font-size: 1.5rem;
+        margin: 20px 20px 10px;
+        color: #1e3c72;
+      }
+
+      .vehicle-card p {
+        margin: 0 20px 15px;
+        color: #666;
+        line-height: 1.5;
+      }
+
+      .vehicle-card .price {
+        display: block;
+        margin: 0 20px 20px;
+        font-size: 1.3rem;
+        font-weight: bold;
+        color: #2a5298;
+      }
+
+      .vehicle-card .image-container {
+        width: 100%;
+        height: 220px;
+        background-color: #f5f5f5;
+        overflow: hidden;
+      }
+
+      .vehicle-card .image-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .vehicle-card .card-content {
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+      }
+
+      .vehicle-card .card-content h3 {
+        margin: 0 0 15px 0;
+      }
+
+      .vehicle-card .specifications {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 15px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid #e0e0e0;
+      }
+
+      .vehicle-card .spec-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+        font-size: 0.85rem;
+      }
+
+      .vehicle-card .spec-item .spec-label {
+        color: #999;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+      }
+
+      .vehicle-card .spec-item .spec-value {
+        color: #333;
+        font-weight: 600;
+      }
+
+      .vehicle-card .features {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 20px;
+      }
+
+      .vehicle-card .features li {
+        background-color: #f0f4ff;
+        color: #1e3c72;
+        padding: 6px 12px;
+        border-radius: 15px;
+        font-size: 0.85rem;
+      }
+
+      .vehicle-card .card-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 15px;
+        margin-top: auto;
+        border-top: 1px solid #e0e0e0;
+      }
+
+      .vehicle-card .card-footer .price {
+        margin: 0;
+        display: flex;
+        align-items: baseline;
+        gap: 2px;
+      }
+
+      .vehicle-card .card-footer .price .amount {
+        font-size: 2rem;
+        font-weight: bold;
+        color: #2a5298;
+        line-height: 1;
+      }
+
+      .vehicle-card .card-footer .price .period {
+        font-size: 1rem;
+        font-weight: normal;
+        color: #666;
+      }
+
+      .benefits {
+        padding: 80px 20px;
+        background-color: #f9fafb;
+      }
+
+      .benefits h2 {
+        text-align: center;
+        font-size: 2.5rem;
+        margin-bottom: 50px;
+        color: #333;
+      }
+
+      .benefits-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .benefit-item {
+        background-color: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .benefit-item:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+      }
+
+      .benefit-item h3 {
+        font-size: 1.5rem;
+        color: #1e3c72;
+        margin-bottom: 15px;
+      }
+
+      .benefit-item p {
+        color: #666;
+        line-height: 1.6;
+        margin: 0;
+      }
+
+      /* Footer */
+      .footer {
+        background: #1a1a1a;
+        color: white;
+        text-align: center;
+        padding: 30px 20px;
+      }
+
+      .footer p {
+        font-size: 0.95rem;
+        opacity: 0.8;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .hero {
+          padding: 60px 20px;
+          min-height: 400px;
+        }
+
+        .hero h1 {
+          font-size: 2.5rem;
+        }
+
+        .hero p {
+          font-size: 1.2rem;
+          margin-bottom: 25px;
+        }
+
+        .hero-cta {
+          flex-direction: column;
+          width: 100%;
+          max-width: 300px;
+          gap: 12px;
+        }
+
+        .hero-cta button {
+          width: 100%;
+          padding: 12px 25px;
+          font-size: 1rem;
+        }
+
+        .featured-vehicles {
+          padding: 60px 15px;
+        }
+
+        .featured-vehicles h2 {
+          font-size: 2rem;
+          margin-bottom: 40px;
+        }
+
+        .vehicles-grid {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+
+        .vehicle-card .image-container {
+          height: 200px;
+        }
+
+        .vehicle-card .card-content {
+          padding: 15px;
+        }
+
+        .vehicle-card .card-content h3 {
+          font-size: 1.3rem;
+        }
+
+        .vehicle-card .specifications {
+          gap: 10px;
+        }
+
+        .vehicle-card .spec-item {
+          font-size: 0.8rem;
+        }
+
+        .vehicle-card .features li {
+          font-size: 0.8rem;
+          padding: 5px 10px;
+        }
+
+        .vehicle-card .card-footer .price .amount {
+          font-size: 1.7rem;
+        }
+
+        .vehicle-card .card-footer .price .period {
+          font-size: 0.9rem;
+        }
+
+        .benefits {
+          padding: 60px 15px;
+        }
+
+        .benefits h2 {
+          font-size: 2rem;
+          margin-bottom: 40px;
+        }
+
+        .benefits-grid {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+
+        .benefit-item {
+          padding: 25px;
+        }
+
+        .benefit-item h3 {
+          font-size: 1.3rem;
+        }
+      }
+
+      @media (min-width: 769px) and (max-width: 1024px) {
+        .hero h1 {
+          font-size: 3rem;
+        }
+
+        .hero p {
+          font-size: 1.3rem;
+        }
+
+        .featured-vehicles h2,
+        .benefits h2 {
+          font-size: 2.2rem;
+        }
+
+        .vehicles-grid {
+          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+          gap: 25px;
+        }
+
+        .benefits-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 25px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .hero h1 {
+          font-size: 2rem;
+        }
+
+        .hero p {
+          font-size: 1rem;
+        }
+
+        .featured-vehicles h2,
+        .benefits h2 {
+          font-size: 1.8rem;
+          margin-bottom: 30px;
+        }
+
+        .vehicle-card .card-footer .price .amount {
+          font-size: 1.5rem;
+        }
+
+        .benefit-item {
+          padding: 20px;
+        }
+
+        .benefit-item h3 {
+          font-size: 1.2rem;
+          margin-bottom: 10px;
+        }
+
+        .benefit-item p {
+          font-size: 0.95rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+      <div class="navbar-container">
+        <a href="index.html" class="navbar-logo">RentACar</a>
+        <ul class="navbar-menu" id="navbarMenu">
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="navbar-toggle" id="navbarToggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container">
+      <!-- Hero Section -->
+      <section class="hero">
+        <h1>Find Your Perfect Ride</h1>
+        <p>Discover affordable car rentals for every journey</p>
+        <div class="hero-cta">
+          <button>Book Now</button>
+          <button>View Fleet</button>
+        </div>
+      </section>
+
+      <!-- Featured Vehicles Section -->
+      <section class="featured-vehicles">
+        <h2>Featured Vehicles</h2>
+        <div class="vehicles-grid" id="vehiclesGrid">
+          <!-- Vehicle cards will be dynamically inserted here -->
+        </div>
+      </section>
+
+      <!-- Benefits Section -->
+      <section class="benefits">
+        <h2>Why Choose RentACar?</h2>
+        <div class="benefits-grid">
+          <article class="benefit-item">
+            <h3>Best Prices</h3>
+            <p>Competitive rates with no hidden fees</p>
+          </article>
+
+          <article class="benefit-item">
+            <h3>Wide Selection</h3>
+            <p>Choose from our diverse fleet of vehicles</p>
+          </article>
+
+          <article class="benefit-item">
+            <h3>24/7 Support</h3>
+            <p>Our team is always here to help you</p>
+          </article>
+
+          <article class="benefit-item">
+            <h3>Easy Booking</h3>
+            <p>Reserve your car in just a few clicks</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>
+        &copy; 2026 RentACar. All rights reserved. | Quality service, every
+        time.
+      </p>
+    </footer>
+
+    <script>
+      const vehicles = [
+        {
+          id: 1,
+          name: "Toyota Corolla",
+          category: "Economy",
+          imageUrl: "placeholder-car1.jpg",
+          pricePerDay: 29,
+          seats: 5,
+          transmission: "Auto",
+          fuelType: "Hybrid",
+          features: [
+            "Bluetooth",
+            "Air Conditioning",
+            "USB Ports",
+            "Backup Camera",
+          ],
+        },
+        {
+          id: 2,
+          name: "Honda CR-V",
+          category: "SUV",
+          imageUrl: "placeholder-car2.jpg",
+          pricePerDay: 59,
+          seats: 7,
+          transmission: "Auto",
+          fuelType: "Petrol",
+          features: ["4WD", "Cruise Control", "Roof Rack", "Apple CarPlay"],
+        },
+        {
+          id: 3,
+          name: "BMW 5 Series",
+          category: "Luxury",
+          imageUrl: "placeholder-car3.jpg",
+          pricePerDay: 99,
+          seats: 5,
+          transmission: "Auto",
+          fuelType: "Diesel",
+          features: ["Leather Seats", "Navigation", "Premium Sound", "Sunroof"],
+        },
+        {
+          id: 4,
+          name: "Ford Focus",
+          category: "Economy",
+          imageUrl: "placeholder-car4.jpg",
+          pricePerDay: 25,
+          seats: 5,
+          transmission: "Manual",
+          fuelType: "Petrol",
+          features: ["Bluetooth", "Air Conditioning", "USB Ports"],
+        },
+        {
+          id: 5,
+          name: "Mazda CX-5",
+          category: "SUV",
+          imageUrl: "placeholder-car5.jpg",
+          pricePerDay: 65,
+          seats: 5,
+          transmission: "Auto",
+          fuelType: "Diesel",
+          features: ["AWD", "Parking Sensors", "Heated Seats", "Android Auto"],
+        },
+        {
+          id: 6,
+          name: "Mercedes-Benz E-Class",
+          category: "Luxury",
+          imageUrl: "placeholder-car6.jpg",
+          pricePerDay: 120,
+          seats: 5,
+          transmission: "Auto",
+          fuelType: "Hybrid",
+          features: [
+            "Leather Seats",
+            "Massage Seats",
+            "360 Camera",
+            "Premium Sound",
+          ],
+        },
+      ];
+
+      // Function to create a vehicle card HTML
+      function createVehicleCard(vehicle) {
+        const article = document.createElement("article");
+        article.className = "vehicle-card";
+
+        const imageContainer = document.createElement("div");
+        imageContainer.className = "image-container";
+        const img = document.createElement("img");
+        img.src = vehicle.imageUrl;
+        img.alt = vehicle.name;
+        imageContainer.appendChild(img);
+
+        const cardContent = document.createElement("div");
+        cardContent.className = "card-content";
+
+        const heading = document.createElement("h3");
+        heading.textContent = vehicle.name;
+
+        const specifications = document.createElement("div");
+        specifications.className = "specifications";
+
+        // Create seats spec
+        const seatsSpec = document.createElement("div");
+        seatsSpec.className = "spec-item";
+        seatsSpec.innerHTML = `
+          <span class="spec-label">Seats</span>
+          <span class="spec-value">${vehicle.seats}</span>
+        `;
+
+        // Create transmission spec
+        const transmissionSpec = document.createElement("div");
+        transmissionSpec.className = "spec-item";
+        transmissionSpec.innerHTML = `
+          <span class="spec-label">Transmission</span>
+          <span class="spec-value">${vehicle.transmission}</span>
+        `;
+
+        // Create fuel spec
+        const fuelSpec = document.createElement("div");
+        fuelSpec.className = "spec-item";
+        fuelSpec.innerHTML = `
+          <span class="spec-label">Fuel</span>
+          <span class="spec-value">${vehicle.fuelType}</span>
+        `;
+
+        specifications.appendChild(seatsSpec);
+        specifications.appendChild(transmissionSpec);
+        specifications.appendChild(fuelSpec);
+
+        // Create features list
+        const featuresList = document.createElement("ul");
+        featuresList.className = "features";
+        vehicle.features.forEach((feature) => {
+          const li = document.createElement("li");
+          li.textContent = feature;
+          featuresList.appendChild(li);
+        });
+
+        // Create footer with price
+        const footer = document.createElement("div");
+        footer.className = "card-footer";
+        const price = document.createElement("span");
+        price.className = "price";
+
+        const amount = document.createElement("span");
+        amount.className = "amount";
+        amount.textContent = `$${vehicle.pricePerDay}`;
+
+        const period = document.createElement("span");
+        period.className = "period";
+        period.textContent = "/day";
+
+        price.appendChild(amount);
+        price.appendChild(period);
+        footer.appendChild(price);
+
+        // Assemble the card
+        cardContent.appendChild(heading);
+        cardContent.appendChild(specifications);
+        cardContent.appendChild(featuresList);
+        cardContent.appendChild(footer);
+
+        article.appendChild(imageContainer);
+        article.appendChild(cardContent);
+
+        return article;
+      }
+
+      // Function to render all vehicles
+      function renderVehicles() {
+        const vehiclesGrid = document.getElementById("vehiclesGrid");
+        vehiclesGrid.innerHTML = ""; // Clear existing content
+
+        vehicles.forEach((vehicle) => {
+          const card = createVehicleCard(vehicle);
+          vehiclesGrid.appendChild(card);
+        });
+      }
+
+      // Render vehicles when DOM is loaded
+      document.addEventListener("DOMContentLoaded", renderVehicles);
+
+      // Mobile menu toggle
+      const navbarToggle = document.getElementById("navbarToggle");
+      const navbarMenu = document.getElementById("navbarMenu");
+
+      navbarToggle.addEventListener("click", function () {
+        navbarMenu.classList.toggle("active");
+        navbarToggle.classList.toggle("active");
+      });
+
+      // Close mobile menu when clicking on a link
+      const navLinks = document.querySelectorAll(".navbar-menu a");
+      navLinks.forEach((link) => {
+        link.addEventListener("click", function () {
+          navbarMenu.classList.remove("active");
+          navbarToggle.classList.remove("active");
+        });
+      });
+    </script>
+  </body>
+</html>

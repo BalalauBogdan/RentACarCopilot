@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Learn about our Rent-A-Car company - our story, mission, and commitment to quality service"
+    />
+    <title>About Us - Rent-A-Car</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.8;
+        color: #333;
+        font-size: 16px;
+        padding-top: 70px;
+      }
+
+      /* Navigation Bar */
+      .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        background: white;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
+      }
+
+      .navbar-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 70px;
+      }
+
+      .navbar-logo {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #1e3c72;
+        text-decoration: none;
+        letter-spacing: -0.5px;
+      }
+
+      .navbar-logo:hover {
+        color: #2a5298;
+      }
+
+      .navbar-menu {
+        display: flex;
+        list-style: none;
+        gap: 35px;
+        align-items: center;
+      }
+
+      .navbar-menu li {
+        margin: 0;
+      }
+
+      .navbar-menu a {
+        text-decoration: none;
+        color: #333;
+        font-size: 1rem;
+        font-weight: 500;
+        transition: color 0.3s ease;
+        padding: 8px 0;
+        position: relative;
+      }
+
+      .navbar-menu a::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: #2a5298;
+        transition: width 0.3s ease;
+      }
+
+      .navbar-menu a:hover {
+        color: #1e3c72;
+      }
+
+      .navbar-menu a:hover::after {
+        width: 100%;
+      }
+
+      .navbar-menu a.active {
+        color: #1e3c72;
+        font-weight: 600;
+      }
+
+      .navbar-toggle {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+        gap: 5px;
+      }
+
+      .navbar-toggle span {
+        width: 25px;
+        height: 3px;
+        background: #1e3c72;
+        border-radius: 2px;
+        transition: all 0.3s ease;
+      }
+
+      /* Main Container */
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Hero Section */
+      .hero {
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        color: white;
+        text-align: center;
+        padding: 120px 20px;
+        min-height: 400px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.1);
+        z-index: 1;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+      }
+
+      .hero h1 {
+        font-size: 4rem;
+        font-weight: 700;
+        margin-bottom: 25px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        letter-spacing: -1px;
+      }
+
+      .hero p {
+        font-size: 1.5rem;
+        opacity: 0.95;
+        max-width: 650px;
+        margin: 0 auto;
+        line-height: 1.6;
+      }
+
+      /* Content Section */
+      .content-section {
+        padding: 100px 20px;
+        background: #f8f9fa;
+      }
+
+      .content-section .container {
+        max-width: 900px;
+      }
+
+      .section-title {
+        font-size: 2.8rem;
+        color: #1e3c72;
+        margin-bottom: 50px;
+        text-align: center;
+        font-weight: 700;
+      }
+
+      .story-content {
+        background: white;
+        padding: 50px;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        margin-bottom: 45px;
+      }
+
+      .story-content h2 {
+        font-size: 2.2rem;
+        color: #1e3c72;
+        margin-bottom: 25px;
+        font-weight: 600;
+      }
+
+      .story-content p {
+        font-size: 1.15rem;
+        color: #666;
+        margin-bottom: 25px;
+        text-align: justify;
+        line-height: 1.9;
+      }
+
+      .story-content p:last-child {
+        margin-bottom: 0;
+      }
+
+      /* Values Section */
+      .values-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+        margin-top: 40px;
+      }
+
+      .value-card {
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .value-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+      }
+
+      .value-card h3 {
+        font-size: 1.6rem;
+        color: #1e3c72;
+        margin-bottom: 18px;
+        font-weight: 600;
+      }
+
+      .value-card p {
+        font-size: 1.05rem;
+        color: #666;
+        line-height: 1.7;
+      }
+
+      /* Stats Section */
+      .stats-section {
+        background: linear-gradient(135deg, #2a5298 0%, #1e3c72 100%);
+        color: white;
+        padding: 60px 20px;
+        text-align: center;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 40px;
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+
+      .stat-item {
+        padding: 20px;
+      }
+
+      .stat-number {
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+
+      .stat-label {
+        font-size: 1.1rem;
+        opacity: 0.9;
+      }
+
+      /* Footer */
+      .footer {
+        background: #1a1a1a;
+        color: white;
+        text-align: center;
+        padding: 30px 20px;
+      }
+
+      .footer p {
+        font-size: 0.95rem;
+        opacity: 0.8;
+      }
+
+      /* Responsive Design */
+
+      /* Tablet */
+      @media (max-width: 1024px) {
+        .hero h1 {
+          font-size: 3.5rem;
+        }
+
+        .hero p {
+          font-size: 1.35rem;
+        }
+
+        .section-title {
+          font-size: 2.5rem;
+        }
+
+        .story-content {
+          padding: 40px 30px;
+        }
+
+        .story-content h2 {
+          font-size: 2rem;
+        }
+
+        .story-content p {
+          font-size: 1.1rem;
+        }
+
+        .content-section {
+          padding: 80px 20px;
+        }
+      }
+
+      /* Mobile - Large */
+      @media (max-width: 768px) {
+        body {
+          font-size: 15px;
+        }
+
+        .hero {
+          padding: 80px 20px;
+          min-height: 350px;
+        }
+
+        .hero h1 {
+          font-size: 2.8rem;
+          margin-bottom: 20px;
+          letter-spacing: -0.5px;
+        }
+
+        .hero p {
+          font-size: 1.2rem;
+          max-width: 100%;
+        }
+
+        .content-section {
+          padding: 60px 15px;
+        }
+
+        .section-title {
+          font-size: 2.2rem;
+          margin-bottom: 35px;
+        }
+
+        .story-content {
+          padding: 35px 25px;
+          margin-bottom: 35px;
+        }
+
+        .story-content h2 {
+          font-size: 1.8rem;
+          margin-bottom: 20px;
+        }
+
+        .story-content p {
+          font-size: 1.05rem;
+          line-height: 1.8;
+          text-align: left;
+        }
+
+        .values-grid {
+          grid-template-columns: 1fr;
+          gap: 25px;
+          margin-top: 30px;
+        }
+
+        .value-card {
+          padding: 25px;
+        }
+
+        .value-card h3 {
+          font-size: 1.5rem;
+          margin-bottom: 15px;
+        }
+
+        .value-card p {
+          font-size: 1rem;
+        }
+
+        .stats-section {
+          padding: 50px 15px;
+        }
+
+        .stats-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 30px;
+        }
+
+        .stat-number {
+          font-size: 2.5rem;
+        }
+
+        .stat-label {
+          font-size: 1rem;
+        }
+      }
+
+      /* Mobile - Small */
+      @media (max-width: 480px) {
+        body {
+          font-size: 14px;
+        }
+
+        .hero {
+          padding: 60px 15px;
+          min-height: 300px;
+        }
+
+        .hero h1 {
+          font-size: 2.2rem;
+          margin-bottom: 15px;
+        }
+
+        .hero p {
+          font-size: 1.1rem;
+        }
+
+        .content-section {
+          padding: 50px 10px;
+        }
+
+        .section-title {
+          font-size: 1.9rem;
+          margin-bottom: 30px;
+        }
+
+        .story-content {
+          padding: 25px 20px;
+          margin-bottom: 30px;
+        }
+
+        .story-content h2 {
+          font-size: 1.5rem;
+          margin-bottom: 18px;
+        }
+
+        .story-content p {
+          font-size: 1rem;
+          line-height: 1.75;
+        }
+
+        .values-grid {
+          gap: 20px;
+        }
+
+        .value-card {
+          padding: 20px;
+        }
+
+        .value-card h3 {
+          font-size: 1.3rem;
+        }
+
+        .value-card p {
+          font-size: 0.95rem;
+        }
+
+        .stats-section {
+          padding: 40px 10px;
+        }
+
+        .stats-grid {
+          grid-template-columns: 1fr;
+          gap: 25px;
+        }
+
+        .stat-number {
+          font-size: 2.2rem;
+        }
+
+        .stat-label {
+          font-size: 0.95rem;
+        }
+
+        .footer {
+          padding: 25px 15px;
+        }
+
+        .footer p {
+          font-size: 0.9rem;
+        }
+      }
+
+      /* Mobile - Extra Small */
+      @media (max-width: 360px) {
+        .hero h1 {
+          font-size: 1.9rem;
+        }
+
+        .hero p {
+          font-size: 1rem;
+        }
+
+        .section-title {
+          font-size: 1.7rem;
+        }
+
+        .story-content h2 {
+          font-size: 1.3rem;
+        }
+
+        .story-content p {
+          font-size: 0.95rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+      <div class="navbar-container">
+        <a href="index.html" class="navbar-logo">RentACar</a>
+        <ul class="navbar-menu" id="navbarMenu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html" class="active">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="navbar-toggle" id="navbarToggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+      <div class="hero-content">
+        <h1>About RentACar</h1>
+        <p>Your trusted partner in car rental services since 2010</p>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="container">
+      <!-- Content Section: Company Story -->
+      <section class="content-section">
+        <div class="container">
+          <h2 class="section-title">Our Story</h2>
+
+          <article class="story-content">
+            <h2>Where It All Began</h2>
+            <p>
+              Founded in 2010, Rent-A-Car started as a small family-owned
+              business with just five vehicles and a simple mission: to provide
+              reliable, affordable transportation solutions for travelers and
+              locals alike. What began in a modest garage has grown into one of
+              the region's most trusted car rental services, serving thousands
+              of satisfied customers each year.
+            </p>
+            <p>
+              Our founder, inspired by a frustrating car rental experience
+              during a business trip, envisioned a company that would prioritize
+              customer satisfaction above all else. This vision became the
+              cornerstone of everything we do, from maintaining our fleet to
+              training our staff.
+            </p>
+          </article>
+
+          <article class="story-content">
+            <h2>Our Mission</h2>
+            <p>
+              We believe that transportation should never be a barrier to
+              adventure, business success, or family connections. Our mission is
+              to provide accessible, reliable, and well-maintained vehicles that
+              empower people to reach their destinations with confidence and
+              comfort.
+            </p>
+            <p>
+              Every vehicle in our fleet is carefully selected and meticulously
+              maintained to ensure your safety and satisfaction. We understand
+              that when you rent from us, you're not just getting a car – you're
+              getting peace of mind.
+            </p>
+          </article>
+
+          <article class="story-content">
+            <h2>Looking Forward</h2>
+            <p>
+              As we continue to grow, we remain committed to the values that
+              built our company: integrity, quality service, and genuine care
+              for our customers. We're constantly expanding our fleet with
+              fuel-efficient and eco-friendly options, investing in technology
+              to make your rental experience seamless, and training our team to
+              provide exceptional service.
+            </p>
+            <p>
+              Thank you for considering Rent-A-Car for your transportation
+              needs. We look forward to being part of your journey.
+            </p>
+          </article>
+
+          <h2 class="section-title" style="margin-top: 60px">Our Values</h2>
+          <div class="values-grid">
+            <article class="value-card">
+              <h3>Customer First</h3>
+              <p>
+                Your satisfaction drives every decision we make. We're here to
+                serve you with dedication and care.
+              </p>
+            </article>
+            <article class="value-card">
+              <h3>Reliability</h3>
+              <p>
+                Count on us for well-maintained vehicles, transparent pricing,
+                and consistent service excellence.
+              </p>
+            </article>
+            <article class="value-card">
+              <h3>Integrity</h3>
+              <p>
+                Honest communication, fair pricing, and ethical practices are
+                the foundation of our business.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-number">15+</div>
+          <div class="stat-label">Years of Service</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">50K+</div>
+          <div class="stat-label">Happy Customers</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">200+</div>
+          <div class="stat-label">Vehicles Available</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">98%</div>
+          <div class="stat-label">Satisfaction Rate</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>
+        &copy; 2026 Rent-A-Car. All rights reserved. | Quality service, every
+        time.
+      </p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+      // Mobile menu toggle
+      const navbarToggle = document.getElementById("navbarToggle");
+      const navbarMenu = document.getElementById("navbarMenu");
+
+      navbarToggle.addEventListener("click", function () {
+        navbarMenu.classList.toggle("active");
+        navbarToggle.classList.toggle("active");
+      });
+
+      // Close mobile menu when clicking on a link
+      const navLinks = document.querySelectorAll(".navbar-menu a");
+      navLinks.forEach((link) => {
+        link.addEventListener("click", function () {
+          navbarMenu.classList.remove("active");
+          navbarToggle.classList.remove("active");
+        });
+      });
+    </script>
+  </body>
+</html>

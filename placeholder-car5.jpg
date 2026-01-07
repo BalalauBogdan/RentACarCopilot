@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <!-- Background -->
+  <rect width="800" height="600" fill="#ecfdf5"/>
+  
+  <!-- Mazda CX-5 SUV Body -->
+  <g transform="translate(125, 225)">
+    <!-- Main body -->
+    <rect x="55" y="65" width="440" height="95" rx="12" fill="#0d9488"/>
+    <rect x="85" y="25" width="380" height="75" rx="18" fill="#14b8a6"/>
+    
+    <!-- Windows -->
+    <rect x="105" y="35" width="95" height="48" rx="8" fill="#5eead4"/>
+    <rect x="215" y="35" width="95" height="48" rx="8" fill="#5eead4"/>
+    <rect x="325" y="35" width="120" height="48" rx="8" fill="#5eead4"/>
+    
+    <!-- Roof rails -->
+    <rect x="95" y="15" width="350" height="7" rx="3" fill="#0f766e"/>
+    <rect x="115" y="5" width="4" height="18" fill="#0f766e"/>
+    <rect x="230" y="5" width="4" height="18" fill="#0f766e"/>
+    <rect x="345" y="5" width="4" height="18" fill="#0f766e"/>
+    
+    <!-- Wheels - sporty -->
+    <circle cx="145" cy="160" r="42" fill="#1f2937"/>
+    <circle cx="145" cy="160" r="24" fill="#6b7280"/>
+    <circle cx="145" cy="160" r="12" fill="#374151"/>
+    <circle cx="420" cy="160" r="42" fill="#1f2937"/>
+    <circle cx="420" cy="160" r="24" fill="#6b7280"/>
+    <circle cx="420" cy="160" r="12" fill="#374151"/>
+    
+    <!-- Details -->
+    <rect x="40" y="78" width="28" height="17" rx="3" fill="#fbbf24"/>
+    <rect x="500" y="78" width="28" height="17" rx="3" fill="#ef4444"/>
+    
+    <!-- Grill -->
+    <ellipse cx="47" cy="110" rx="10" ry="25" fill="#134e4a"/>
+    
+    <!-- Sporty line -->
+    <path d="M 85 95 Q 250 90 465 95" stroke="#0f766e" stroke-width="3" fill="none"/>
+  </g>
+  
+  <!-- Label -->
+  <text x="400" y="495" font-family="Arial, sans-serif" font-size="32" fill="#115e59" text-anchor="middle" font-weight="bold">SUV - Mazda CX-5</text>
+</svg>

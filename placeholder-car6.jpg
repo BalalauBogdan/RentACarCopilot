@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <!-- Background -->
+  <rect width="800" height="600" fill="#f5f3ff"/>
+  
+  <!-- Mercedes-Benz E-Class Luxury -->
+  <g transform="translate(125, 235)">
+    <!-- Main body - premium sedan -->
+    <ellipse cx="280" cy="88" rx="260" ry="48" fill="#4f46e5"/>
+    <path d="M 45 58 Q 45 35 68 35 L 495 35 Q 518 35 518 58 L 518 105 Q 518 125 495 125 L 68 125 Q 45 125 45 105 Z" fill="#4f46e5"/>
+    
+    <!-- Windows - elegant design -->
+    <path d="M 135 35 L 155 8 L 235 8 L 250 35 Z" fill="#818cf8"/>
+    <path d="M 265 35 L 280 8 L 355 8 L 370 35 Z" fill="#818cf8"/>
+    <path d="M 385 35 L 400 8 L 465 8 L 478 35 Z" fill="#818cf8"/>
+    
+    <!-- Roof -->
+    <rect x="125" y="8" width="365" height="27" rx="13" fill="#4338ca"/>
+    
+    <!-- Chrome strip -->
+    <path d="M 68 70 L 495 70" stroke="#e0e7ff" stroke-width="2"/>
+    
+    <!-- Wheels - luxury alloy style -->
+    <circle cx="165" cy="125" r="42" fill="#1f2937"/>
+    <circle cx="165" cy="125" r="28" fill="#9ca3af"/>
+    <circle cx="165" cy="125" r="16" fill="#4b5563"/>
+    <line x1="165" y1="109" x2="165" y2="141" stroke="#d1d5db" stroke-width="2"/>
+    <line x1="151" y1="125" x2="179" y2="125" stroke="#d1d5db" stroke-width="2"/>
+    
+    <circle cx="425" cy="125" r="42" fill="#1f2937"/>
+    <circle cx="425" cy="125" r="28" fill="#9ca3af"/>
+    <circle cx="425" cy="125" r="16" fill="#4b5563"/>
+    <line x1="425" y1="109" x2="425" y2="141" stroke="#d1d5db" stroke-width="2"/>
+    <line x1="411" y1="125" x2="439" y2="125" stroke="#d1d5db" stroke-width="2"/>
+    
+    <!-- Details -->
+    <rect x="30" y="63" width="32" height="19" rx="3" fill="#fef08a"/>
+    <rect x="525" y="63" width="32" height="19" rx="3" fill="#fca5a5"/>
+    
+    <!-- Mercedes-style grill -->
+    <rect x="25" y="78" width="28" height="35" rx="4" fill="#312e81"/>
+    <circle cx="39" cy="95" r="8" fill="#e0e7ff"/>
+    <path d="M 39 87 L 39 103 M 31 95 L 47 95 M 33 89 L 45 101 M 33 101 L 45 89" stroke="#4338ca" stroke-width="1.5"/>
+    
+    <!-- Luxury accent line -->
+    <path d="M 68 50 Q 280 45 495 50" stroke="#6366f1" stroke-width="2" fill="none"/>
+  </g>
+  
+  <!-- Label -->
+  <text x="400" y="485" font-family="Arial, sans-serif" font-size="32" fill="#3730a3" text-anchor="middle" font-weight="bold">Luxury - Mercedes-Benz E-Class</text>
+</svg>

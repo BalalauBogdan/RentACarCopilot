@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Contact RentACar - Get in touch with us for car rental inquiries, reservations, and customer support"
+    />
+    <title>Contact Us - RentACar</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.8;
+        color: #333;
+        font-size: 16px;
+        padding-top: 70px;
+      }
+
+      /* Navigation Bar */
+      .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        background: white;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
+      }
+
+      .navbar-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 70px;
+      }
+
+      .navbar-logo {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #1e3c72;
+        text-decoration: none;
+        letter-spacing: -0.5px;
+      }
+
+      .navbar-logo:hover {
+        color: #2a5298;
+      }
+
+      .navbar-menu {
+        display: flex;
+        list-style: none;
+        gap: 35px;
+        align-items: center;
+      }
+
+      .navbar-menu li {
+        margin: 0;
+      }
+
+      .navbar-menu a {
+        text-decoration: none;
+        color: #333;
+        font-size: 1rem;
+        font-weight: 500;
+        transition: color 0.3s ease;
+        padding: 8px 0;
+        position: relative;
+      }
+
+      .navbar-menu a::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: #2a5298;
+        transition: width 0.3s ease;
+      }
+
+      .navbar-menu a:hover {
+        color: #1e3c72;
+      }
+
+      .navbar-menu a:hover::after {
+        width: 100%;
+      }
+
+      .navbar-menu a.active {
+        color: #1e3c72;
+        font-weight: 600;
+      }
+
+      .navbar-toggle {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+        gap: 5px;
+      }
+
+      .navbar-toggle span {
+        width: 25px;
+        height: 3px;
+        background: #1e3c72;
+        border-radius: 2px;
+        transition: all 0.3s ease;
+      }
+
+      /* Main Container */
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Hero Section */
+      .hero {
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        color: white;
+        text-align: center;
+        padding: 120px 20px;
+        min-height: 400px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.1);
+        z-index: 1;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+      }
+
+      .hero h1 {
+        font-size: 4rem;
+        font-weight: 700;
+        margin-bottom: 25px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        letter-spacing: -1px;
+      }
+
+      .hero p {
+        font-size: 1.5rem;
+        opacity: 0.95;
+        max-width: 650px;
+        margin: 0 auto;
+        line-height: 1.6;
+      }
+
+      /* Content Section */
+      .content-section {
+        padding: 100px 20px;
+        background: #f8f9fa;
+      }
+
+      .section-title {
+        font-size: 2.8rem;
+        color: #1e3c72;
+        margin-bottom: 50px;
+        text-align: center;
+        font-weight: 700;
+      }
+
+      /* Contact Cards Grid */
+      .contact-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin-bottom: 60px;
+      }
+
+      .contact-card {
+        background: white;
+        padding: 40px;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        cursor: pointer;
+      }
+
+      .contact-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+      }
+
+      .contact-card-icon {
+        width: 70px;
+        height: 70px;
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 25px;
+        font-size: 2rem;
+        color: white;
+      }
+
+      .contact-card h3 {
+        font-size: 1.6rem;
+        color: #1e3c72;
+        margin-bottom: 18px;
+        font-weight: 600;
+      }
+
+      .contact-card p {
+        font-size: 1.05rem;
+        color: #666;
+        line-height: 1.7;
+        margin-bottom: 10px;
+      }
+
+      .contact-card a {
+        color: #2a5298;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s ease;
+      }
+
+      .contact-card a:hover {
+        color: #1e3c72;
+        text-decoration: underline;
+      }
+
+      /* Contact Form */
+      .contact-form-container {
+        max-width: 700px;
+        margin: 0 auto;
+        background: white;
+        padding: 50px;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      .contact-form-container h2 {
+        font-size: 2.2rem;
+        color: #1e3c72;
+        margin-bottom: 30px;
+        text-align: center;
+        font-weight: 600;
+      }
+
+      .form-group {
+        margin-bottom: 25px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        color: #333;
+        font-weight: 500;
+        font-size: 1rem;
+      }
+
+      .form-group input,
+      .form-group textarea,
+      .form-group select {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid #ddd;
+        border-radius: 6px;
+        font-size: 1rem;
+        font-family: inherit;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .form-group input:focus,
+      .form-group textarea:focus,
+      .form-group select:focus {
+        outline: none;
+        border-color: #2a5298;
+        box-shadow: 0 0 0 3px rgba(42, 82, 152, 0.1);
+      }
+
+      .form-group textarea {
+        resize: vertical;
+        min-height: 120px;
+      }
+
+      .form-group.error input,
+      .form-group.error textarea,
+      .form-group.error select {
+        border-color: #dc3545;
+      }
+
+      .error-message {
+        color: #dc3545;
+        font-size: 0.9rem;
+        margin-top: 5px;
+        display: none;
+      }
+
+      .form-group.error .error-message {
+        display: block;
+      }
+
+      .submit-btn {
+        width: 100%;
+        padding: 15px;
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(30, 60, 114, 0.3);
+      }
+
+      .submit-btn:active {
+        transform: translateY(0);
+      }
+
+      .submit-btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .success-message {
+        background: #d4edda;
+        color: #155724;
+        padding: 15px;
+        border-radius: 6px;
+        margin-bottom: 20px;
+        text-align: center;
+        display: none;
+      }
+
+      .success-message.show {
+        display: block;
+      }
+
+      /* Footer */
+      .footer {
+        background: #1a1a1a;
+        color: white;
+        text-align: center;
+        padding: 30px 20px;
+      }
+
+      .footer p {
+        font-size: 0.95rem;
+        opacity: 0.8;
+      }
+
+      /* Responsive Design */
+
+      /* Mobile Menu */
+      @media (max-width: 768px) {
+        body {
+          padding-top: 60px;
+        }
+
+        .navbar-container {
+          height: 60px;
+        }
+
+        .navbar-logo {
+          font-size: 1.5rem;
+        }
+
+        .navbar-toggle {
+          display: flex;
+        }
+
+        .navbar-menu {
+          position: fixed;
+          top: 60px;
+          left: -100%;
+          width: 100%;
+          height: calc(100vh - 60px);
+          background: white;
+          flex-direction: column;
+          justify-content: flex-start;
+          padding: 40px 0;
+          gap: 0;
+          transition: left 0.3s ease;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-menu.active {
+          left: 0;
+        }
+
+        .navbar-menu li {
+          width: 100%;
+          text-align: center;
+          border-bottom: 1px solid #f0f0f0;
+        }
+
+        .navbar-menu a {
+          display: block;
+          padding: 20px;
+          font-size: 1.1rem;
+        }
+
+        .navbar-menu a::after {
+          display: none;
+        }
+
+        .navbar-toggle.active span:nth-child(1) {
+          transform: rotate(45deg) translate(8px, 8px);
+        }
+
+        .navbar-toggle.active span:nth-child(2) {
+          opacity: 0;
+        }
+
+        .navbar-toggle.active span:nth-child(3) {
+          transform: rotate(-45deg) translate(7px, -7px);
+        }
+
+        body {
+          font-size: 15px;
+        }
+
+        .hero {
+          padding: 80px 20px;
+          min-height: 350px;
+        }
+
+        .hero h1 {
+          font-size: 2.8rem;
+          margin-bottom: 20px;
+          letter-spacing: -0.5px;
+        }
+
+        .hero p {
+          font-size: 1.2rem;
+          max-width: 100%;
+        }
+
+        .content-section {
+          padding: 60px 15px;
+        }
+
+        .section-title {
+          font-size: 2.2rem;
+          margin-bottom: 35px;
+        }
+
+        .contact-cards {
+          grid-template-columns: 1fr;
+          gap: 25px;
+          margin-bottom: 40px;
+        }
+
+        .contact-card {
+          padding: 30px 25px;
+        }
+
+        .contact-form-container {
+          padding: 35px 25px;
+        }
+
+        .contact-form-container h2 {
+          font-size: 1.9rem;
+        }
+      }
+
+      /* Mobile - Small */
+      @media (max-width: 480px) {
+        body {
+          font-size: 14px;
+        }
+
+        .hero {
+          padding: 60px 15px;
+          min-height: 300px;
+        }
+
+        .hero h1 {
+          font-size: 2.2rem;
+          margin-bottom: 15px;
+        }
+
+        .hero p {
+          font-size: 1.1rem;
+        }
+
+        .content-section {
+          padding: 50px 10px;
+        }
+
+        .section-title {
+          font-size: 1.9rem;
+          margin-bottom: 30px;
+        }
+
+        .contact-card {
+          padding: 25px 20px;
+        }
+
+        .contact-card-icon {
+          width: 60px;
+          height: 60px;
+          font-size: 1.8rem;
+          margin-bottom: 20px;
+        }
+
+        .contact-card h3 {
+          font-size: 1.4rem;
+        }
+
+        .contact-form-container {
+          padding: 25px 20px;
+        }
+
+        .contact-form-container h2 {
+          font-size: 1.6rem;
+          margin-bottom: 25px;
+        }
+
+        .form-group {
+          margin-bottom: 20px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+          padding: 10px 12px;
+        }
+
+        .submit-btn {
+          padding: 12px;
+          font-size: 1rem;
+        }
+      }
+
+      /* Mobile - Extra Small */
+      @media (max-width: 360px) {
+        .hero h1 {
+          font-size: 1.9rem;
+        }
+
+        .hero p {
+          font-size: 1rem;
+        }
+
+        .section-title {
+          font-size: 1.7rem;
+        }
+
+        .contact-card h3 {
+          font-size: 1.3rem;
+        }
+
+        .contact-form-container h2 {
+          font-size: 1.4rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+      <div class="navbar-container">
+        <a href="index.html" class="navbar-logo">RentACar</a>
+        <ul class="navbar-menu" id="navbarMenu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+        <div class="navbar-toggle" id="navbarToggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+      <div class="hero-content">
+        <h1>Get In Touch</h1>
+        <p>We're here to help with your car rental needs</p>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="container">
+      <!-- Content Section -->
+      <section class="content-section">
+        <h2 class="section-title">Get In Touch</h2>
+
+        <!-- Contact Information Cards -->
+        <div class="contact-cards" id="contactCardsContainer">
+          <!-- Cards will be dynamically rendered here -->
+        </div>
+
+        <!-- Contact Form -->
+        <div class="contact-form-container">
+          <h2>Send Us a Message</h2>
+
+          <div class="success-message" id="successMessage">
+            Thank you for your message! We'll get back to you within 24 hours.
+          </div>
+
+          <form id="contactForm" novalidate>
+            <div class="form-group" id="nameGroup">
+              <label for="name">Full Name *</label>
+              <input type="text" id="name" name="name" required />
+              <span class="error-message">Please enter your name</span>
+            </div>
+
+            <div class="form-group" id="emailGroup">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="email" required />
+              <span class="error-message"
+                >Please enter a valid email address</span
+              >
+            </div>
+
+            <div class="form-group" id="phoneGroup">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" />
+              <span class="error-message"
+                >Please enter a valid phone number</span
+              >
+            </div>
+
+            <div class="form-group" id="subjectGroup">
+              <label for="subject">Subject *</label>
+              <select id="subject" name="subject" required>
+                <option value="">Select a subject</option>
+                <option value="reservation">New Reservation</option>
+                <option value="inquiry">General Inquiry</option>
+                <option value="support">Customer Support</option>
+                <option value="feedback">Feedback</option>
+                <option value="other">Other</option>
+              </select>
+              <span class="error-message">Please select a subject</span>
+            </div>
+
+            <div class="form-group" id="messageGroup">
+              <label for="message">Message *</label>
+              <textarea id="message" name="message" required></textarea>
+              <span class="error-message">Please enter your message</span>
+            </div>
+
+            <button type="submit" class="submit-btn">Send Message</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>
+        &copy; 2026 RentACar. All rights reserved. | We're here to serve you.
+      </p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+      // Contact Information Data Structure
+      const contactInformation = [
+        {
+          title: "Call Us",
+          icon: "📞",
+          type: "phone",
+          details: [
+            "Mon - Fri: 8:00 AM - 8:00 PM",
+            "Sat - Sun: 9:00 AM - 6:00 PM",
+            "+1 (555) 123-4567",
+          ],
+        },
+        {
+          title: "Email Us",
+          icon: "✉️",
+          type: "email",
+          details: [
+            "General Inquiries",
+            "info@rentacar.com",
+            "Support",
+            "support@rentacar.com",
+          ],
+        },
+        {
+          title: "Visit Us",
+          icon: "📍",
+          type: "location",
+          details: ["123 Main Street", "Downtown, CA 90210", "United States"],
+        },
+      ];
+
+      // Dynamically render contact information cards
+      function renderContactCards() {
+        const container = document.getElementById("contactCardsContainer");
+
+        contactInformation.forEach((contact) => {
+          // Create card article
+          const card = document.createElement("article");
+          card.className = "contact-card";
+          card.onclick = () => handleCardClick(contact.type);
+
+          // Create icon
+          const iconDiv = document.createElement("div");
+          iconDiv.className = "contact-card-icon";
+          iconDiv.textContent = contact.icon;
+          card.appendChild(iconDiv);
+
+          // Create title
+          const title = document.createElement("h3");
+          title.textContent = contact.title;
+          card.appendChild(title);
+
+          // Create detail paragraphs
+          contact.details.forEach((detail) => {
+            const paragraph = document.createElement("p");
+
+            // Check if detail is an email
+            if (detail.includes("@")) {
+              const link = document.createElement("a");
+              link.href = `mailto:${detail}`;
+              link.textContent = detail;
+              paragraph.appendChild(link);
+            }
+            // Check if detail is a phone number
+            else if (detail.includes("+1")) {
+              const link = document.createElement("a");
+              link.href = `tel:${detail.replace(/[^0-9+]/g, "")}`;
+              link.textContent = detail;
+              paragraph.appendChild(link);
+            }
+            // Regular text
+            else {
+              paragraph.textContent = detail;
+            }
+
+            card.appendChild(paragraph);
+          });
+
+          // Add card to container
+          container.appendChild(card);
+        });
+      }
+
+      // Render cards when DOM is loaded
+      document.addEventListener("DOMContentLoaded", renderContactCards);
+
+      // Handle contact card clicks
+      function handleCardClick(type) {
+        const messages = {
+          phone: "Call us anytime during business hours. We're here to help!",
+          email: "Send us an email and we'll respond within 24 hours.",
+          location:
+            "Visit our office during business hours. Parking available on-site.",
+        };
+
+        if (messages[type]) {
+          alert(messages[type]);
+        }
+      }
+
+      // Form validation and submission
+      const contactForm = document.getElementById("contactForm");
+      const successMessage = document.getElementById("successMessage");
+
+      contactForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        // Clear previous errors
+        clearErrors();
+
+        // Validate form
+        let isValid = true;
+
+        // Validate name
+        const name = document.getElementById("name");
+        if (name.value.trim() === "") {
+          showError("nameGroup");
+          isValid = false;
+        }
+
+        // Validate email
+        const email = document.getElementById("email");
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email.value.trim())) {
+          showError("emailGroup");
+          isValid = false;
+        }
+
+        // Validate phone (optional, but if filled, must be valid)
+        const phone = document.getElementById("phone");
+        const phoneRegex = /^[\d\s\-\+\(\)]+$/;
+        if (phone.value.trim() !== "" && !phoneRegex.test(phone.value.trim())) {
+          showError("phoneGroup");
+          isValid = false;
+        }
+
+        // Validate subject
+        const subject = document.getElementById("subject");
+        if (subject.value === "") {
+          showError("subjectGroup");
+          isValid = false;
+        }
+
+        // Validate message
+        const message = document.getElementById("message");
+        if (message.value.trim() === "") {
+          showError("messageGroup");
+          isValid = false;
+        }
+
+        // If form is valid, simulate submission
+        if (isValid) {
+          // Disable submit button
+          const submitBtn = contactForm.querySelector(".submit-btn");
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Sending...";
+
+          // Simulate API call
+          setTimeout(() => {
+            // Show success message
+            successMessage.classList.add("show");
+
+            // Reset form
+            contactForm.reset();
+
+            // Re-enable submit button
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Send Message";
+
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+              successMessage.classList.remove("show");
+            }, 5000);
+
+            // Scroll to success message
+            successMessage.scrollIntoView({
+              behavior: "smooth",
+              block: "center",
+            });
+          }, 1000);
+        }
+      });
+
+      function showError(groupId) {
+        const group = document.getElementById(groupId);
+        group.classList.add("error");
+      }
+
+      function clearErrors() {
+        const errorGroups = document.querySelectorAll(".form-group.error");
+        errorGroups.forEach((group) => {
+          group.classList.remove("error");
+        });
+      }
+
+      // Real-time validation on input
+      const inputs = contactForm.querySelectorAll("input, textarea, select");
+      inputs.forEach((input) => {
+        input.addEventListener("input", function () {
+          const group = this.closest(".form-group");
+          if (group.classList.contains("error")) {
+            // Re-validate on input
+            if (this.type === "email") {
+              const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+              if (emailRegex.test(this.value.trim())) {
+                group.classList.remove("error");
+              }
+            } else if (this.type === "tel") {
+              const phoneRegex = /^[\d\s\-\+\(\)]+$/;
+              if (
+                this.value.trim() === "" ||
+                phoneRegex.test(this.value.trim())
+              ) {
+                group.classList.remove("error");
+              }
+            } else if (this.value.trim() !== "") {
+              group.classList.remove("error");
+            }
+          }
+        });
+      });
+
+      // Mobile menu toggle
+      const navbarToggle = document.getElementById("navbarToggle");
+      const navbarMenu = document.getElementById("navbarMenu");
+
+      if (navbarToggle && navbarMenu) {
+        navbarToggle.addEventListener("click", function () {
+          navbarMenu.classList.toggle("active");
+          navbarToggle.classList.toggle("active");
+        });
+
+        // Close mobile menu when clicking on a link
+        const navLinks = document.querySelectorAll(".navbar-menu a");
+        navLinks.forEach((link) => {
+          link.addEventListener("click", function () {
+            navbarMenu.classList.remove("active");
+            navbarToggle.classList.remove("active");
+          });
+        });
+      }
+    </script>
+  </body>
+</html>
